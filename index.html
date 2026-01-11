@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<title>Jowa Kalkulasyon 2026</title>
+
+<style>
+body {
+    background: #0b0b0b;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+h1, h2 {
+    text-align: center;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px #ff00ff;
+    }
+    to {
+        text-shadow: 0 0 25px #00ffff;
+    }
+}
+
+.table-container {
+    overflow-x: auto;
+    margin-top: 30px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #111;
+}
+
+th, td {
+    border: 1px solid #444;
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background: #222;
+    cursor: pointer;
+}
+
+.clickable {
+    cursor: pointer;
+    color: #00ffff;
+    transition: color 2s ease;
+}
+
+.clickable:hover {
+    color: #ff00ff;
+}
+
+.image-box {
+    margin-top: 30px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.image-box img {
+    width: 200px;
+    height: auto;
+    border-radius: 15px;
+    animation: hueGlow 2s ease-in-out infinite;
+}
+
+@keyframes hueGlow {
+    0% {
+        filter: hue-rotate(0deg) saturate(1);
+        box-shadow: 0 0 10px #ff0000;
+    }
+    50% {
+        filter: hue-rotate(180deg) saturate(2);
+        box-shadow: 0 0 20px #00ffcc;
+    }
+    100% {
+        filter: hue-rotate(360deg) saturate(1.5);
+        box-shadow: 0 0 10px #0000ff;
+    }
+}
+
+.summary {
+    margin-top: 40px;
+    background: #111;
+    padding: 20px;
+    border-radius: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<h1 class="clickable" onclick="speakMale(this.innerText)">
+JOWA KALKULASYON 2026
+</h1>
+
+<div class="summary clickable" onclick="speakFemale(this.innerText)">
+<strong>Pangunahing Kalkulasyon:</strong><br><br>
+
+1. <strong>Buwan-buwan na Jowas:</strong><br>
+Itinala mo ang bilang ng araw bawat buwan at pinarami sa numero ng buwan
+(Enero = 31 araw × 1 buwan = 31 jowas).<br>
+Kabuuang jowas para sa 12 buwan: <strong>2,382 jowas</strong><br><br>
+
+2. <strong>Taunang Jowas (Batay sa Araw):</strong><br>
+1 taon: 365 jowas<br>
+2 taon: 730 jowas<br>
+Hanggang 10 taon: <strong>3,650 jowas</strong><br><br>
+
+3. <strong>Kalkulasyon Batay sa Linggo:</strong><br>
+1 taon (52 linggo): 18,980 jowas<br>
+10 taon: <strong>1,898,000 jowas</strong><br><br>
+
+<strong>Konklusyon:</strong><br>
+Kabuuang 1,898,000 jowas sa loob ng 10 taon.
+</div>
+
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th class="clickable" onclick="speakMale('Buwan')">Buwan</th>
+<th class="clickable" onclick="speakMale('Araw')">Araw</th>
+<th class="clickable" onclick="speakMale('Jowas')">Jowas</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Enero</td><td>31</td><td>31</td></tr>
+<tr><td>Pebrero</td><td>28</td><td>56</td></tr>
+<tr><td>Marso</td><td>31</td><td>93</td></tr>
+<tr><td>Abril</td><td>30</td><td>120</td></tr>
+<tr><td>Mayo</td><td>31</td><td>155</td></tr>
+<tr><td>Hunyo</td><td>30</td><td>180</td></tr>
+<tr><td>Hulyo</td><td>31</td><td>217</td></tr>
+<tr><td>Agosto</td><td>31</td><td>248</td></tr>
+<tr><td>Setyembre</td><td>30</td><td>270</td></tr>
+<tr><td>Oktubre</td><td>31</td><td>310</td></tr>
+<tr><td>Nobyembre</td><td>30</td><td>330</td></tr>
+<tr><td>Disyembre</td><td>31</td><td>372</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="image-box">
+<img src="https://picsum.photos/300/300?random=1">
+<img src="https://picsum.photos/300/300?random=2">
+<img src="https://picsum.photos/300/300?random=3">
+</div>
+
+<script>
+function speakMale(text) {
+    const msg = new SpeechSynthesisUtterance(text);
+    msg.lang = "fil-PH";
+    msg.rate = 1;
+    msg.pitch = 0.8;
+
+    const voices = speechSynthesis.getVoices();
+    msg.voice = voices.find(v => v.lang.includes("en") || v.name.toLowerCase().includes("male")) || voices[0];
+
+    speechSynthesis.speak(msg);
+}
+
+function speakFemale(text) {
+    const msg = new SpeechSynthesisUtterance(text);
+    msg.lang = "fil-PH";
+    msg.rate = 1;
+    msg.pitch = 1.2;
+
+    const voices = speechSynthesis.getVoices();
+    msg.voice = voices.find(v => v.lang.includes("en") || v.name.toLowerCase().includes("female")) || voices[0];
+
+    speechSynthesis.speak(msg);
+}
+</script>
+
+</body>
+</html>
